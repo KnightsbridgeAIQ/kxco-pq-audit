@@ -76,7 +76,8 @@
   },
   "scripts": {
     "test": "node --test --test-timeout=30000 test/audit.test.js test/property.test.js test/ml-dsa-87.test.js",
-    "evidence": "node scripts/build-evidence.mjs"
+    "evidence": "node scripts/build-evidence.mjs",
+    "lint": "eslint ."
   },
   "funding": "https://kxco.ai",
   "publishConfig": {
@@ -84,6 +85,9 @@
     "access": "public"
   },
   "devDependencies": {
-    "fast-check": "5.0.1"
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "fast-check": "5.0.1",
+    "globals": "^17.15.1"
   }
 }
