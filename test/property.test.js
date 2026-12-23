@@ -16,7 +16,7 @@
 
 import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
-import fc from 'fast-check'
+import * as fc from 'fast-check'
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -82,8 +82,8 @@ const notObject = fc.jsonValue({ maxDepth: 2 })
   .filter((v) => v === null || typeof v !== 'object' || Array.isArray(v))
   .map((v) => JSON.stringify(v))
 
-test('the harness fails a property that is false', () => {
-  assert.throws(() => fc.assert(fc.property(fc.integer(), (n) => n + 1 === n), { numRuns: 10 }))
+test('the harness fails a property that is false', async () => {
+  await assert.rejects(fc.assert(fc.property(fc.integer(), (n) => n + 1 === n), { numRuns: 10 }))
 })
 
 test('any sequence of appends verifies, chained in order, and only under the key that signed it', async () => {
