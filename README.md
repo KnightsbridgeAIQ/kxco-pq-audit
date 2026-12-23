@@ -9,6 +9,7 @@
 [![Socket](https://socket.dev/api/badge/npm/package/kxco-pq-audit)](https://socket.dev/npm/package/kxco-pq-audit)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE)
 [![node](https://img.shields.io/node/v/kxco-pq-audit.svg)](https://nodejs.org)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18602/badge)](https://www.bestpractices.dev/projects/18602)
 
 Every operation produces a signed entry: an ML-DSA-87 or ML-DSA-65 signature (the key decides), SHA-256 chained to the previous entry. `verify()` replays the entire log, and any gap, reorder or edit breaks the chain or a signature.
 
